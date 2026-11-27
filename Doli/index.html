@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doli. — memories that stay in the family</title>
+<meta name="description" content="Doli. is the private home for your shaadi. Invite on WhatsApp, celebrate every event together, and keep the memories as a family.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Nordic calm — few words, big type, lots of air — with the warmth of a shaadi.
+   IDEA: a family album that comes alive: a cast of characters (bride, groom, khala, cousins, Nani) lives through the wedding.
+   PICTURE: illustrated characters under a fine-line Mughal arch, polaroid memories floating around them; each step its own scene.
+   COLOUR and TYPE: white ground, colour-block cards in blush, sand and lilac, rani pink + marigold accents; Familjen Grotesk (Swedish) + Nastaliq.
+   LAYOUT: hero → three steps that reveal as you scroll → one statement → auto carousel → privacy strip → CTA. Details live in a sheet. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131012);--ink:light-dark(#1f1419,#f6eef1);--mute:light-dark(#6f5f67,#bfaeb6);--line:light-dark(#efe6e8,#2e2529);
+--blush:light-dark(#fbe6e8,#2c1820);--sand:light-dark(#fcf0d9,#2a2116);--lilac:light-dark(#f1ebf7,#221b2b);
+--rani:light-dark(#c0145f,#ff6aa5);--rani-d:light-dark(#930d48,#ff92bd);--gold:#f2a516;--card:light-dark(#ffffff,#1d171a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,8.4vw,120px)}
+h2{font-size:clamp(36px,5vw,64px)}
+p{margin:0}
+.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;unicode-bidi:isolate;line-height:1.9;font-weight:500}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px "Familjen Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.9,.2,1),background .3s}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{transform:scale(1.04)}
+.btn.t{background:none;color:var(--ink);padding:0 10px}.btn.t:hover{color:var(--rani)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:8px;padding:12px max(4vw,16px);transition:background .3s,box-shadow .3s}
+nav.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.logo{font-size:28px;font-weight:700;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}.logo b{color:var(--rani)}
+nav .sp{flex:1}
+nav .lk{background:none;border:0;cursor:pointer;color:var(--mute);font:500 15px "Familjen Grotesk",sans-serif;min-height:44px;padding:0 12px;text-decoration:none;display:inline-flex;align-items:center}
+nav .lk:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px;background:var(--rani);color:#fff}
+/* hero */
+.hero{min-height:100svh;padding:110px max(4vw,16px) 0;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative}
+.htext{will-change:transform,opacity}
+.hero .ur{font-size:clamp(20px,2vw,26px);color:var(--rani)}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.05em;color:var(--rani)}
+.rot span{grid-area:1/1;transform:translateY(110%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.rot span.on{transform:none}.rot span.out{transform:translateY(-110%)}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:40ch;margin:22px auto 28px}
+.ctas{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.art{position:relative;width:min(900px,100%);margin-top:clamp(10px,3vw,30px);flex:1;min-height:320px;will-change:transform}
+.art>svg{width:100%;height:100%;display:block;overflow:visible}
+.pol{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+.petal{position:absolute;top:-4%;width:12px;height:7px;border-radius:50%;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+.eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+.dance{animation:dance 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes dance{25%{transform:rotate(-4deg) translateY(-6px)}75%{transform:rotate(4deg) translateY(-6px)}}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:view-box}
+/* steps */
+.steps{padding:clamp(40px,8vw,120px) max(4vw,16px);display:grid;gap:clamp(20px,3vw,32px);max-width:1280px;margin:0 auto}
+.stp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.stp:nth-child(even) .card{order:2}
+.card{border-radius:36px;overflow:hidden;aspect-ratio:13/10;position:relative;will-change:clip-path}
+.card svg{width:100%;height:100%;display:block}
+.c1{background:var(--sand)}.c2{background:var(--blush)}.c3{background:var(--lilac)}
+.txt{opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1s cubic-bezier(.2,.9,.2,1)}
+.txt.in{opacity:1;transform:none}
+.txt .n{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--mute);margin-bottom:14px}
+.txt .n .ur{font-size:30px;color:var(--rani);line-height:1.4}
+.txt p{font-size:clamp(17px,1.5vw,20px);color:var(--mute);margin-top:18px;max-width:34ch}
+.fly{animation:fly 3.2s cubic-bezier(.5,0,.3,1) infinite;opacity:0}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.5)}}
+.pop{transform-box:fill-box;transform-origin:20% 100%;transform:scale(.2);opacity:0;transition:transform .8s cubic-bezier(.3,1.6,.5,1) .3s,opacity .4s .3s}
+.in .pop,.card.in .pop{transform:none;opacity:1}
+.rise{animation:rise 3s ease-out infinite;opacity:0}
+@keyframes rise{20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.3)}}
+/* statement */
+.state{padding:clamp(80px,14vw,200px) max(5vw,16px);max-width:1180px;margin:0 auto}
+.state h2{font-size:clamp(34px,5.6vw,76px);line-height:1.08}
+.state .w{opacity:.14;transition:opacity .25s}.state .w.on{opacity:1}
+.state .w.k{color:var(--rani)}
+/* carousel */
+.mom{padding:0 0 clamp(70px,10vw,140px)}
+.mh{padding:0 max(4vw,16px);max-width:1280px;margin:0 auto 32px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.mh .ur{font-size:24px;color:var(--rani)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(4vw,16px) 10px;scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.mc{flex:0 0 min(76vw,340px);aspect-ratio:3/4;border-radius:32px;overflow:hidden;position:relative;scroll-snap-align:center;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.mc svg{width:100%;height:100%;display:block}
+.mc .lb{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;align-items:baseline}
+.mc .lb b{font-size:28px;font-weight:600;letter-spacing:-.03em}.mc .lb .ur{font-size:22px;color:var(--rani)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:.4s}
+.dots button.on i{width:28px;background:var(--ink)}
+/* privacy strip */
+.priv{padding:0 max(4vw,16px) clamp(70px,10vw,140px);max-width:1280px;margin:0 auto}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.pv div{border-radius:28px;background:var(--blush);padding:28px 24px;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.pv.in div{opacity:1;transform:none}.pv.in div:nth-child(2){transition-delay:.12s}.pv.in div:nth-child(3){transition-delay:.24s}
+.pv div:nth-child(2){background:var(--sand)}.pv div:nth-child(3){background:var(--lilac)}
+.pv svg{width:54px;height:54px}
+.pv b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:none;border:0;padding:0;min-height:44px;cursor:pointer;font:600 16px "Familjen Grotesk",sans-serif;color:var(--rani)}
+.more:hover{text-decoration:underline}
+/* cta */
+.cta{background:var(--rani);color:#fff;border-radius:44px;margin:0 max(2vw,10px);padding:clamp(60px,9vw,120px) max(5vw,18px);text-align:center;position:relative;overflow:hidden}
+.cta .ur{font-size:clamp(24px,3vw,36px)}
+.cta h2{max-width:14ch;margin:0 auto}
+.cta p.l{color:#ffd6e6;font-size:19px;max-width:40ch;margin:18px auto 30px}
+.cta form{display:flex;gap:8px;max-width:520px;margin:0 auto;background:#fff;border-radius:99px;padding:6px;flex-wrap:wrap}
+.cta input{flex:1 1 200px;border:0;background:none;font:16px "Familjen Grotesk",sans-serif;min-height:50px;padding:0 18px;color:#1f1419}
+.cta input::placeholder{color:#8a7780}
+.cta .btn.p{background:#1f1419;color:#fff;min-height:50px}
+#ok{min-height:28px;margin-top:14px;font-weight:600}
+.cta .note{font-size:13px;color:#ffc2da}
+.cta .links{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.cta .links button{background:none;border:0;color:#fff;font:600 15px "Familjen Grotesk",sans-serif;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ff9cc4}
+.cta svg.cast{position:absolute;bottom:-6px;width:150px;opacity:.95}
+.burst{position:fixed;width:12px;height:7px;border-radius:50%;pointer-events:none;z-index:60;animation:boom 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+footer{padding:30px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+/* sheet */
+.veil{position:fixed;inset:0;z-index:50;background:rgba(20,8,14,.4);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.35s}
+.veil.on{opacity:1;visibility:visible}
+.sheet{position:fixed;z-index:51;left:50%;bottom:0;width:min(720px,100%);max-height:86svh;display:flex;flex-direction:column;background:var(--bg);border-radius:30px 30px 0 0;transform:translate(-50%,105%);transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.sheet.on{transform:translate(-50%,0)}
+.sh-top{padding:12px 24px 0;position:relative}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 16px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--ink);font-size:22px;cursor:pointer}
+.sh-top h3{font-size:32px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:99px;background:var(--blush);font:600 14px "Familjen Grotesk",sans-serif;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.sh-body{overflow-y:auto;padding:6px 24px 32px}
+.sh-body details{border-bottom:1px solid var(--line)}
+.sh-body summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;min-height:44px}
+.sh-body summary::-webkit-details-marker{display:none}
+.sh-body summary::after{content:"+";color:var(--rani);font-size:22px;line-height:1;transition:transform .2s}
+.sh-body details[open] summary::after{transform:rotate(45deg)}
+.sh-body details p{color:var(--mute);padding-bottom:16px}
+.sh-body .it{padding:14px 0;border-bottom:1px solid var(--line)}.sh-body .it b{display:block}.sh-body .it p{color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.txt,.pv div{opacity:1;transform:none}.state .w{opacity:1}.pop{transform:none;opacity:1}}
+@media(min-width:1000px){.hero{flex-direction:row;text-align:left;align-items:center;gap:3vw;padding-bottom:30px;max-width:1440px;margin:0 auto}.htext{flex:0 0 44%}.hero h1{font-size:clamp(56px,5.8vw,92px)}.hero .sub{margin-left:0}.ctas{justify-content:flex-start;margin-left:-2px}.art{flex:1;height:min(76svh,680px);margin:0}}
+@media(max-width:820px){.stp{grid-template-columns:minmax(0,1fr)}.stp:nth-child(even) .card{order:0}.pv{grid-template-columns:minmax(0,1fr)}nav .lk{display:none}.cta svg.cast{display:none}}
+@media(max-width:600px){.cta form{background:none;padding:0;flex-direction:column}.cta input{background:#fff;border-radius:99px;flex:none;min-height:54px}.cta .btn.p{width:100%}.hero{padding-top:96px}.art{min-height:260px}.card{border-radius:28px}}
+</style>
+</head>
+<body>
+<!-- Characters are original illustrations drawn in code (person() in the script). To use AI-generated imagery instead,
+     replace each .card / .mc <svg> with an <img>; keep the same aspect ratios (13:10 step cards, 3:4 carousel cards). -->
+<nav id="nav"><a class="logo" href="#top">Doli<b>.</b></a><span class="sp"></span><a class="lk" href="#how">How it works</a><button class="lk" data-open="faq">Questions</button><a class="btn" href="#beta">Join the beta</a></nav>
+
+<header class="hero" id="top">
+ <div class="htext" id="htext">
+  <p class="ur">شادی کی یادیں، ہمیشہ کے لیے</p>
+  <h1>Every <span class="rot" id="rot"><span class="on">mehndi.</span><span>barat.</span><span>walima.</span><span>dua.</span></span><br>Kept in the family.</h1>
+  <p class="sub">Doli. is the private home for your shaadi. Invite, celebrate and keep every memory together.</p>
+  <div class="ctas"><a class="btn p" href="#beta">Join the beta</a><a class="btn t" href="#how">See how it works ↓</a></div>
+ </div>
+ <div class="art" id="art"></div>
+</header>
+
+<main id="how">
+ <section class="steps" id="steps"></section>
+ <section class="state"><h2 id="state">Weddings last a few days. The memories should stay in the family for generations.</h2></section>
+ <section class="mom" aria-label="Every event">
+  <div class="mh"><h2>Made for every event.</h2><p class="ur">ڈھولکی سے ولیمہ تک</p></div>
+  <div class="track" id="track" tabindex="0" aria-label="Wedding events, auto-scrolling"></div>
+  <div class="dots" id="dots"></div>
+ </section>
+ <section class="priv">
+  <h2>Private. Invite-only. Yours.</h2>
+  <div class="pv" id="pv">
+   <div><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="24" width="30" height="22" rx="6" fill="var(--rani)"/><path d="M18 24v-6a9 9 0 0118 0v6" fill="none" stroke="var(--ink)" stroke-width="4"/></svg><b>Only people you invite</b></div>
+   <div><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="27" cy="27" r="13" fill="var(--gold)"/><circle cx="27" cy="27" r="5" fill="var(--rani)"/></svg><b>Spaces just for women</b></div>
+   <div><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="20" fill="none" stroke="var(--ink)" stroke-width="3.5"/><path d="M13 41L41 13" stroke="var(--rani)" stroke-width="4" stroke-linecap="round"/></svg><b>No ads, ever</b></div>
+  </div>
+  <button class="more" data-open="privacy">How we protect your memories →</button>
+ </section>
+ <section class="cta" id="beta">
+  <p class="ur">آپ کی شادی، آپ کی یادیں</p>
+  <h2>Be one of our first families.</h2>
+  <p class="l">Getting married in Pakistan or the UK? Join the beta and help us shape Doli.</p>
+  <form id="f"><input type="email" id="em" required placeholder="Your email" aria-label="Your email"><button class="btn p" type="submit" id="sub">Join the beta</button></form>
+  <p id="ok" role="status"></p>
+  <p class="note">Draft page: this form doesn't send anything yet.</p>
+  <div class="links"><button data-open="faq">Questions</button><button data-open="privacy">Privacy</button><button data-open="photo">For photographers</button><button data-open="price">Pricing</button></div>
+ </section>
+</main>
+<footer><span>Doli. · Wedding first, family forever.</span><span>© 2026 Doli.</span></footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+ <div class="sh-top"><div class="grab"></div><button class="x" id="x" aria-label="Close">×</button><h3 id="shT">Good to know</h3><div class="tabs" id="tabs"></div></div>
+ <div class="sh-body" id="shb"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- characters ---------- */
+const INK='#2a1520';
+function person(o){
+ const {x=0,y=0,s=1,skin='#c98b6b',top='#c0145f',trim='#f2a516',bottom='#f3d9b1',hair='#2a1520',head='hair',arms='down',dress='kurta',dup='#e23d7a',turb='#d9a441',flip=false,cls='',extra=''}=o;
+ let g='';
+ g+=`<rect x="-13" y="-46" width="10" height="44" rx="5" fill="${bottom}"/><rect x="3" y="-46" width="10" height="44" rx="5" fill="${bottom}"/><ellipse cx="-8" cy="-3" rx="9" ry="4.5" fill="${trim}"/><ellipse cx="8" cy="-3" rx="9" ry="4.5" fill="${trim}"/>`;
+ if(dress==='lehenga')g+=`<path d="M-21 -128 Q0 -134 21 -128 L24 -96 Q50 -46 58 -6 Q0 4 -58 -6 Q-50 -46 -24 -96Z" fill="${top}"/><path d="M-58 -6 Q0 4 58 -6 L55 -18 Q0 -8 -55 -18Z" fill="${trim}"/><path d="M-24 -96 Q0 -90 24 -96" stroke="${trim}" stroke-width="3" fill="none"/>${[-30,-10,10,30].map(v=>`<circle cx="${v}" cy="${-40+Math.abs(v)*.25}" r="2.4" fill="${trim}"/>`).join('')}`;
+ else if(dress==='sherwani')g+=`<path d="M-22 -128 Q0 -134 22 -128 L30 -42 Q0 -36 -30 -42Z" fill="${top}"/><path d="M0 -128 V-40" stroke="${trim}" stroke-width="2"/>${[-118,-104,-90,-76,-62].map(v=>`<circle cx="0" cy="${v}" r="2.4" fill="${trim}"/>`).join('')}<path d="M-30 -42 Q0 -36 30 -42" stroke="${trim}" stroke-width="3" fill="none"/>`;
+ else g+=`<path d="M-20 -128 Q0 -134 20 -128 L30 -52 Q0 -46 -30 -52Z" fill="${top}"/><path d="M-30 -52 Q0 -46 30 -52" stroke="${trim}" stroke-width="3" fill="none"/><path d="M-8 -128 Q0 -118 8 -128" stroke="${trim}" stroke-width="2" fill="none"/>`;
+ g+=`<rect x="-6" y="-142" width="12" height="16" rx="4" fill="${skin}"/>`;
+ const H={down:[-30,-68,30,-68],up:[-40,-176,40,-176],wave:[-30,-68,44,-170],phone:[-6,-102,6,-102],dhol:[-34,-90,34,-90],hold:[-12,-96,12,-96],dance:[-44,-150,36,-84]}[arms];
+ const arm=(sx,hx,hy)=>{const cx=sx+(hx-sx)*.3+(sx<0?-14:14),cy=(-122+hy)/2;return `<path d="M${sx} -122 Q${cx.toFixed(0)} ${cy.toFixed(0)} ${hx} ${hy}" stroke="${top}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="${hx}" cy="${hy}" r="5.6" fill="${skin}"/>`};
+ const armL=arm(-19,H[0],H[1]),armR=arm(19,H[2],H[3]);
+ let dev='';
+ if(arms==='phone')dev=`<rect x="-10" y="-120" width="20" height="30" rx="4" fill="${INK}"/><rect x="-7.5" y="-117" width="15" height="23" rx="2" fill="#ffb3cf"/>`;
+ if(arms==='hold')dev=`<rect x="-26" y="-122" width="52" height="38" rx="5" fill="${INK}"/><rect x="-22" y="-118" width="44" height="30" rx="2" fill="#f7c04a"/><circle cx="-8" cy="-104" r="6" fill="#c0145f"/><circle cx="8" cy="-100" r="5" fill="#fff"/>`;
+ if(arms==='dhol')dev=`<rect x="-36" y="-106" width="72" height="34" rx="16" fill="${trim==='#f2a516'?'#c0145f':'#f2a516'}"/><ellipse cx="-36" cy="-89" rx="6" ry="17" fill="#fff1c9"/><ellipse cx="36" cy="-89" rx="6" ry="17" fill="#fff1c9"/><path d="M-26 -104 L-16 -74 L-6 -104 L4 -74 L14 -104 L24 -74" stroke="#fff" stroke-width="2" fill="none"/>`;
+ g+= (arms==='wave'? armL+`<g class="wave" style="transform-origin:19px -122px">${armR}</g>` : armL+armR) + dev;
+ g+=`<circle cx="0" cy="-162" r="22" fill="${skin}"/>`;
+ const hairBase=`<path d="M-23 -160 Q-25 -188 0 -188 Q25 -188 23 -160 Q19 -176 0 -177 Q-19 -176 -23 -160Z" fill="${hair}"/>`;
+ let hd='';
+ if(head==='hair')hd=hairBase+`<path d="M18 -170 Q30 -150 24 -120 Q20 -132 16 -150Z" fill="${hair}"/>`;
+ if(head==='bride'||head==='dup')hd=hairBase+`<g class="sway"><path d="M-31 -150 Q-33 -200 0 -200 Q33 -200 31 -150 L42 -70 Q34 -64 28 -72 L23 -150 Q21 -182 0 -182 Q-21 -182 -23 -150 L-28 -72 Q-34 -64 -42 -70Z" fill="${dup}" opacity=".9"/><path d="M-42 -70 Q-34 -64 -28 -72 M28 -72 Q34 -64 42 -70" stroke="${trim}" stroke-width="3" fill="none"/>${[-28,-14,0,14,28].map(v=>`<circle cx="${v}" cy="${-196+Math.abs(v)*.18}" r="1.8" fill="${trim}"/>`).join('')}</g>`;
+ if(head==='bride')hd+=`<path d="M0 -188 V-178" stroke="${trim}" stroke-width="1.6"/><circle cx="0" cy="-175" r="3.4" fill="${trim}"/><circle cx="6" cy="-153" r="3.4" fill="none" stroke="${trim}" stroke-width="1.6"/>`;
+ if(head==='groom')hd=`<path d="M-24 -166 Q-25 -199 0 -200 Q25 -199 24 -166 Q0 -176 -24 -166Z" fill="${turb}"/><path d="M-22 -176 Q0 -186 22 -176 M-20 -186 Q0 -194 20 -186" stroke="#fff3d0" stroke-width="2" fill="none" opacity=".7"/><path d="M8 -198 Q14 -224 26 -230 Q20 -212 14 -196Z" fill="#fff3d0"/><circle cx="8" cy="-196" r="4" fill="#c0145f"/><path d="M-19 -160 Q-19 -137 0 -135 Q19 -137 19 -160 Q12 -148 0 -148 Q-12 -148 -19 -160Z" fill="${hair}"/>`;
+ if(head==='boy')hd=`<path d="M-22 -164 Q-22 -188 0 -188 Q22 -188 22 -164 Q14 -176 0 -174 Q-12 -178 -22 -164Z" fill="${hair}"/>`;
+ if(head==='nani')hd=`<path d="M-23 -160 Q-25 -188 0 -188 Q25 -188 23 -160 Q19 -176 0 -177 Q-19 -176 -23 -160Z" fill="#cfc6c9"/><g class="sway"><path d="M-31 -150 Q-33 -200 0 -200 Q33 -200 31 -150 L40 -78 Q34 -72 28 -80 L23 -150 Q21 -182 0 -182 Q-21 -182 -23 -150 L-28 -80 Q-34 -72 -40 -78Z" fill="#fbf7f2"/></g>`;
+ const mouthCol=head==='groom'?'#fbe3ea':INK;
+ let face=`<g class="eye"><circle cx="-7.5" cy="-163" r="2.3" fill="${INK}"/><circle cx="7.5" cy="-163" r="2.3" fill="${INK}"/></g><circle cx="-13" cy="-155" r="3.6" fill="#e8627f" opacity=".3"/><circle cx="13" cy="-155" r="3.6" fill="#e8627f" opacity=".3"/><path d="M-5.5 -153 Q0 -148 5.5 -153" stroke="${mouthCol}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ if(head==='nani')face+=`<circle cx="-7.5" cy="-163" r="6" fill="none" stroke="${INK}" stroke-width="1.4"/><circle cx="7.5" cy="-163" r="6" fill="none" stroke="${INK}" stroke-width="1.4"/><path d="M-1.5 -163h3" stroke="${INK}" stroke-width="1.4"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g class="${cls}">${g}${hd}${face}${extra}</g></g>`;
+}
+const marigold=(x,y,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f2a516"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#e07b00"/>`;
+const garland=(x1,x2,y,sag,n)=>{let s=`<path d="M${x1} ${y} Q${(x1+x2)/2} ${y+sag*2} ${x2} ${y}" stroke="#3d7a52" stroke-width="2" fill="none"/>`;for(let i=1;i<n;i++){const u=i/n,x=x1+(x2-x1)*u,yy=y+sag*4*u*(1-u);s+=`<g class="sway">${marigold(x,yy+8)}${marigold(x,yy+21)}${marigold(x,yy+34)}<circle cx="${x}" cy="${yy+45}" r="3.5" fill="#c0145f"/></g>`}return s};
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const thumb=(k)=>{const c={a:['#ffd56b','#f29a16'],b:['#c0145f','#5b0b2e'],c:['#2a1035','#b8125a'],d:['#fde7ea','#f5b8c6']}[k];let g=`<rect width="100" height="100" fill="${c[1]}"/><circle cx="30" cy="30" r="40" fill="${c[0]}" opacity=".6"/>`;if(k==='c')for(let i=0;i<6;i++)g+=`<circle cx="${10+i*16}" cy="${30+Math.sin(i)*6}" r="3" fill="#fff1c4"/>`;if(k==='a')for(let i=0;i<6;i++)g+=marigold(15+rnd()*70,20+rnd()*70,6+rnd()*6);if(k==='b')g+=`<circle cx="50" cy="55" r="22" fill="none" stroke="#ffd9e6" stroke-width="2"/><circle cx="50" cy="55" r="12" fill="none" stroke="#ffd9e6" stroke-width="2"/>`;if(k==='d')g+=`<path d="M30 70 Q50 30 70 70Z" fill="#f2a516"/><rect x="28" y="70" width="44" height="14" fill="#c0145f"/>`;return g};
+const polaroid=(x,y,r,k,d,delay)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="pol" data-d="${d}" style="animation-delay:${delay}s"><rect x="-38" y="-44" width="76" height="92" rx="4" fill="#fff" stroke="#efe6e8"/><svg x="-32" y="-38" width="64" height="64" viewBox="0 0 100 100">${thumb(k)}</svg></g></g>`;
+
+/* hero art */
+const BRIDE={head:'bride',dress:'lehenga',top:'#c0145f',dup:'#e23d7a',trim:'#f2a516',bottom:'#c0145f'};
+const GROOM={head:'groom',dress:'sherwani',top:'#f5e9d3',trim:'#d9a441',bottom:'#f5e9d3',turb:'#c0145f'};
+$('#art').innerHTML=`<svg viewBox="70 40 780 430" preserveAspectRatio="xMidYMid meet" aria-label="Illustrated bride and groom under an arch, surrounded by floating photo memories">
+ <circle cx="450" cy="330" r="250" fill="var(--blush)"/>
+ <path d="M290 470 V250 Q290 120 450 70 Q610 120 610 250 V470" fill="none" stroke="var(--rani)" stroke-width="2"/>
+ <path d="M310 470 V254 Q310 136 450 92 Q590 136 590 254 V470" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="2 7"/>
+ ${garland(300,600,150,22,6)}
+ <ellipse cx="450" cy="462" rx="150" ry="10" fill="${INK}" opacity=".08"/>
+ ${person({...BRIDE,x:400,y:462,s:1.42})}
+ ${person({...GROOM,x:505,y:462,s:1.5,arms:'wave'})}
+ <g id="pols">${polaroid(150,180,-8,'a',1,0)}${polaroid(760,150,7,'c',1.4,1.2)}${polaroid(110,360,6,'b',.7,2.1)}${polaroid(800,350,-6,'d',.9,.6)}</g>
+</svg>`;
+const petals=$('#art');if(!RM)for(let i=0;i<12;i++){const p=document.createElement('i');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.background=['#f2a516','#e23d7a','#f7b733','#ffb3cf'][i%4];p.style.animationDuration=(7+Math.random()*6)+'s';p.style.animationDelay=(-Math.random()*10)+'s';p.style.setProperty('--dx',(Math.random()*120-60)+'px');petals.append(p)}
+
+/* rotating word */
+const rs=$$('#rot span');let ri=0;
+if(!RM)setInterval(()=>{const a=rs[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%rs.length;const b=rs[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),800)},2200);
+
+/* steps */
+const KHALA={head:'dup',dress:'kurta',top:'#f2a516',dup:'#c0145f',trim:'#c0145f',bottom:'#fbe3c0',skin:'#b97a5a'};
+const S1=`<svg viewBox="0 0 520 400" aria-hidden="true">
+ <circle cx="150" cy="300" r="140" fill="#fff" opacity=".55"/>
+ ${person({...KHALA,x:160,y:380,s:1.3,arms:'phone'})}
+ <path d="M190 210 Q260 120 330 140" stroke="#c0145f" stroke-width="2" stroke-dasharray="3 7" fill="none"/>
+ <g class="pop"><rect x="300" y="70" width="190" height="210" rx="22" fill="#fff" stroke="#efe6e8"/>
+  <rect x="314" y="84" width="162" height="80" rx="14" fill="#fde7ea"/>
+  <path d="M370 150 Q395 104 420 150Z" fill="#f2a516"/><rect x="366" y="148" width="58" height="10" fill="#c0145f"/>
+  ${marigold(330,98,6)}${marigold(460,98,6)}
+  <text x="395" y="190" text-anchor="middle" font-family="Familjen Grotesk" font-weight="600" font-size="17" fill="${INK}">Ayesha &amp; Hamza</text>
+  <text x="395" y="212" text-anchor="middle" font-family="Familjen Grotesk" font-size="12" fill="#6f5f67">Mehndi · Barat · Walima</text>
+  <rect x="330" y="230" width="130" height="34" rx="17" fill="#c0145f"/><text x="395" y="252" text-anchor="middle" font-family="Familjen Grotesk" font-weight="600" font-size="14" fill="#fff">I'm coming</text></g>
+ <g style="--fx:130px;--fy:-80px;--fr:20deg" class="fly"><path d="M196 220 l10 -4 -3 10z" fill="#c0145f"/></g>
+</svg>`;
+const S2=`<svg viewBox="0 0 520 400" aria-hidden="true">
+ ${garland(10,510,30,16,8)}
+ <g class="dance">${person({head:'hair',dress:'kurta',top:'#f2a516',trim:'#c0145f',bottom:'#ffe3a0',x:120,y:380,s:1.15,arms:'up',skin:'#d39a77'})}</g>
+ <g class="dance" style="animation-delay:-.7s">${person({head:'dup',dress:'lehenga',top:'#e23d7a',dup:'#f7b733',trim:'#f2a516',bottom:'#e23d7a',x:250,y:380,s:1.15,arms:'dance',skin:'#b97a5a'})}</g>
+ ${person({head:'boy',dress:'kurta',top:'#fff',trim:'#c0145f',bottom:'#fbe3c0',x:375,y:380,s:1.05,arms:'dhol',skin:'#c98b6b'})}
+ <g transform="translate(420 70)"><rect width="76" height="130" rx="14" fill="${INK}"/><rect x="5" y="10" width="66" height="112" rx="9" fill="#fff"/>${[0,1,2,3].map(i=>`<rect x="${10+(i%2)*30}" y="${18+Math.floor(i/2)*30}" width="26" height="26" rx="5" fill="${['#f2a516','#c0145f','#e23d7a','#7a1236'][i]}"/>`).join('')}<rect x="10" y="82" width="56" height="10" rx="5" fill="#fde7ea"/><rect x="10" y="98" width="40" height="10" rx="5" fill="#fde7ea"/></g>
+ ${[[150,200,'#f2a516',300,-150,0],[270,190,'#c0145f',180,-150,1],[360,250,'#e23d7a',90,-170,2]].map(([x,y,c,fx,fy,d])=>`<g class="fly" style="--fx:${fx}px;--fy:${fy}px;--fr:-14deg;animation-delay:${d}s;transform-box:fill-box"><rect x="${x}" y="${y}" width="26" height="30" rx="3" fill="#fff" stroke="#efe6e8"/><rect x="${x+3}" y="${y+3}" width="20" height="18" rx="2" fill="${c}"/></g>`).join('')}
+</svg>`;
+const S3=`<svg viewBox="0 0 520 400" aria-hidden="true">
+ <rect x="60" y="300" width="400" height="10" rx="5" fill="#d9cfe4"/>
+ ${person({head:'nani',dress:'kurta',top:'#7a6aa0',trim:'#d9a441',bottom:'#efe6f7',x:150,y:380,s:1.25,arms:'hold',skin:'#c18a6b'})}
+ <g transform="translate(270 110) rotate(-4)"><rect width="220" height="160" rx="12" fill="#c0145f"/><rect x="110" width="110" height="160" rx="12" fill="#930d48"/><rect x="12" y="14" width="86" height="64" rx="6" fill="#ffd56b"/><rect x="12" y="86" width="86" height="60" rx="6" fill="#fde7ea"/><rect x="122" y="14" width="86" height="88" rx="6" fill="#2a1035"/>${[0,1,2,3,4].map(i=>`<circle cx="${134+i*16}" cy="${40+Math.sin(i)*6}" r="3" fill="#fff1c4"/>`).join('')}<rect x="122" y="112" width="70" height="8" rx="4" fill="#ffb3cf"/><rect x="122" y="128" width="50" height="8" rx="4" fill="#ffb3cf"/>${marigold(55,46,9)}</g>
+ ${[[200,170,0],[230,150,1],[180,140,2]].map(([x,y,d])=>`<path class="rise" style="animation-delay:${d}s" d="M${x} ${y} c-5-6-14-2-12 5 c1 5 12 11 12 11 s11-6 12-11 c2-7-7-11-12-5z" fill="#c0145f"/>`).join('')}
+</svg>`;
+const ST=[['c1',S1,'1','دعوت','Invite on WhatsApp.','Send one link. Guests tap and see every event. Nothing to download.'],
+ ['c2',S2,'2','جشن','Celebrate together, privately.','Everyone shares photos and duas. You choose what goes live, and who sees it.'],
+ ['c3',S3,'3','یادیں','Keep it forever.','Every photo, every dua and your photographer’s gallery in one family album. Even Nani in Manchester gets to keep it.']];
+$('#steps').innerHTML=ST.map(s=>`<article class="stp"><div class="card ${s[0]}">${s[1]}</div><div class="txt"><p class="n"><span>${s[2]}</span><span class="ur">${s[3]}</span></p><h2>${s[4]}</h2><p>${s[5]}</p></div></article>`).join('');
+
+/* statement words */
+const stEl=$('#state');stEl.innerHTML=stEl.textContent.split(' ').map(w=>`<span class="w${/memories|family|generations/.test(w)?' k':''}">${w}</span>`).join(' ');
+const words=$$('#state .w');
+
+/* carousel */
+const MOM=[['Dholki','ڈھولکی','var(--sand)',person({head:'hair',top:'#c0145f',trim:'#f2a516',bottom:'#fde7ea',x:150,y:330,s:1.05,arms:'dhol',skin:'#c98b6b'})],
+ ['Mayun','مایوں','#fff1c2',person({head:'dup',dress:'kurta',top:'#f7c04a',dup:'#f2a516',trim:'#e07b00',bottom:'#fff1c2',x:150,y:330,s:1.1,arms:'down',skin:'#b97a5a',extra:`${[-24,-12,0,12,24].map(v=>marigold(v,-128+Math.abs(v)*.4,5)).join('')}`})],
+ ['Mehndi','مہندی','var(--blush)',`<g class="dance">${person({head:'dup',dress:'lehenga',top:'#3d7a52',dup:'#f2a516',trim:'#f2a516',bottom:'#3d7a52',x:150,y:330,s:1.05,arms:'up',skin:'#d39a77'})}</g>`],
+ ['Barat','بارات','var(--lilac)',person({...GROOM,x:150,y:330,s:1.1,arms:'wave'})],
+ ['Nikah','نکاح','var(--blush)',person({...BRIDE,x:110,y:330,s:.95})+person({...GROOM,x:195,y:330,s:1})],
+ ['Walima','ولیمہ','var(--sand)',person({...BRIDE,top:'#b9a7d6',dup:'#e9e1f5',bottom:'#b9a7d6',trim:'#d9a441',x:110,y:330,s:.95})+person({head:'groom',dress:'sherwani',top:'#2a1520',trim:'#d9a441',bottom:'#2a1520',turb:'#2a1520',x:195,y:330,s:1})]];
+$('#track').innerHTML=MOM.map((m,i)=>`<div class="mc" style="background:${m[2]}" role="group" aria-label="${m[0]}"><svg viewBox="0 0 300 400" aria-hidden="true"><circle cx="150" cy="250" r="110" fill="#fff" opacity=".5"/>${garland(0,300,70,10,5)}${m[3]}</svg><div class="lb"><b>${m[0]}</b><span class="ur">${m[1]}</span></div></div>`).join('');
+const track=$('#track'),mcs=$$('.mc'),dots=$('#dots');
+dots.innerHTML=MOM.map((m,i)=>`<button aria-label="Show ${m[0]}"><i></i></button>`).join('');
+const db=$$('#dots button');let ci=0,pauseUntil=0;
+const goCard=i=>{ci=(i+mcs.length)%mcs.length;const c=mcs[ci];track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:RM?'auto':'smooth'})};
+db.forEach((b,i)=>b.addEventListener('click',()=>{pauseUntil=Date.now()+8000;goCard(i)}));
+const markDot=()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;mcs.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});ci=best;db.forEach((b,i)=>b.classList.toggle('on',i===best))};
+track.addEventListener('scroll',()=>requestAnimationFrame(markDot),{passive:true});
+['pointerdown','wheel','touchstart','focusin'].forEach(ev=>track.addEventListener(ev,()=>{pauseUntil=Date.now()+8000},{passive:true}));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){pauseUntil=Date.now()+8000;goCard(ci+1)}if(e.key==='ArrowLeft'){pauseUntil=Date.now()+8000;goCard(ci-1)}});
+let trackVisible=false;markDot();
+if(!RM)setInterval(()=>{if(trackVisible&&Date.now()>pauseUntil&&!document.hidden)goCard(ci+1)},3200);
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===track){trackVisible=e.isIntersecting;return}if(e.isIntersecting){e.target.classList.add('in');if(!e.target.classList.contains('card'))io.unobserve(e.target)}}),{threshold:.3});
+$$('.txt,.card,#pv').forEach(e=>io.observe(e));io.observe(track);
+
+/* scroll-driven: hero parallax, card unmask, statement words */
+const nav=$('#nav'),ht=$('#htext'),art=$('#art'),pols=$$('#pols .pol'),cards=$$('.card');let tick=false;
+function frame(){tick=false;const y=scrollY,H=innerHeight;nav.classList.toggle('s',y>10);
+ if(!RM){const p=cl(y/H);ht.style.transform=`translateY(${(-p*80).toFixed(1)}px) scale(${(1-p*.06).toFixed(3)})`;ht.style.opacity=(1-p*1.3).toFixed(3);art.style.transform=`translateY(${(-p*40).toFixed(1)}px) scale(${(1+p*.12).toFixed(3)})`;
+  pols.forEach(g=>{g.style.transform=`translate(${(+g.dataset.d*p*(g.getBoundingClientRect().left<innerWidth/2?-60:60)).toFixed(1)}px,${(-+g.dataset.d*p*90).toFixed(1)}px)`});
+  cards.forEach(c=>{const r=c.getBoundingClientRect(),q=cl((H-r.top)/(H*.75));const i=((1-q)*12).toFixed(2);c.style.clipPath=`inset(${i}% ${i}% ${i}% ${i}% round 36px)`;c.firstElementChild.style.transform=`scale(${(1.15-q*.15).toFixed(3)})`})}
+ const r=stEl.getBoundingClientRect(),q=cl((H*.85-r.top)/(r.height+H*.35));const n=Math.round(q*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n||RM));
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+
+/* sheet */
+const T={faq:['Questions',[['Do guests need to download an app?','No. Guests open their personal invite link from WhatsApp and everything works in the browser.'],['Who can see our photos?','Only the people you invite, and only the groups you choose: family, women only, close friends or all guests.'],['Can we have a space just for women?','Yes. The mehndi and other women’s events can be shared only with the women who were there.'],['Can relatives abroad take part?','Yes. They follow every event from anywhere and can leave a video or voice dua.'],['Is it in Urdu?','Invitations work in Urdu and English, and guests choose their language.'],['What happens after the wedding?','Your album stays yours. Keep it, export everything, or delete it all whenever you decide.']],'d'],
+privacy:['Privacy',[['Invite-only','Every wedding is a private space. Never public, never searchable.'],['You decide who sees what','Share each moment with family, women only, close friends or all guests.'],['Nothing goes live without you','Guest uploads wait until a host approves them.'],['Sharing is off by default','No downloads unless you allow them, watermarked previews, screenshot blocking where possible.'],['Your family owns the data','Export everything, delete everything, and choose when the space closes.'],['No ads, ever','We never sell your data.']],'i'],
+photo:['For photographers',[['Bundle it into your packages','Buy wedding spaces in bundles at partner prices and include Doli. in what you sell.'],['Same-day teasers','Post highlights during the barat while guests are still celebrating.'],['Deliver inside the family’s album','Your final gallery lands where the family keeps everything, with your name on it.'],['Your clients stay yours','Doli. does not list or recommend other photographers to your clients.']],'i'],
+price:['Pricing',[['Still being decided','Our first families and photographers help shape it, and hear first.'],['Planned: free to start','One event to begin with, then paid plans by guest count and video storage.'],['Planned: local pricing abroad','Plans priced in local currency, for example GBP in the UK.'],['Through your photographer','Many families will get Doli. included in their photography package.']],'i']};
+const sheet=$('#sheet'),veil=$('#veil'),shb=$('#shb'),tabs=$('#tabs');let lastF=null;
+tabs.innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+function showTab(k){const [,items,kind]=T[k];shb.innerHTML=items.map(()=>kind==='d'?'<details><summary></summary><p></p></details>':'<div class="it"><b></b><p></p></div>').join('');[...shb.children].forEach((el,i)=>{el.querySelector(kind==='d'?'summary':'b').textContent=items[i][0];el.querySelector('p').textContent=items[i][1]});$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));shb.scrollTop=0}
+function openSheet(k){lastF=document.activeElement;showTab(k);sheet.classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#x').focus(),60)}
+function closeSheet(){sheet.classList.remove('on');veil.classList.remove('on');document.body.style.overflow='';lastF&&lastF.focus()}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.open)));
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.k)));
+$('#x').addEventListener('click',closeSheet);veil.addEventListener('click',closeSheet);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+
+/* form */
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='Shukriya! We’ll be in touch soon.';if(RM)return;const b=$('#sub').getBoundingClientRect();
+ for(let i=0;i<26;i++){const s=document.createElement('i');s.className='burst';s.style.left=(b.left+b.width/2)+'px';s.style.top=(b.top+b.height/2)+'px';s.style.background=['#f2a516','#fff','#f7b733','#ffb3cf'][i%4];const a=Math.random()*Math.PI*2,d=80+Math.random()*150;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',(Math.sin(a)*d-60)+'px');s.style.setProperty('--r',(Math.random()*540)+'deg');document.body.append(s);setTimeout(()=>s.remove(),1200)}});
+}
+</script>
+</body>
+</html>
